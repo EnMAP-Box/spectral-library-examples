@@ -1,0 +1,11 @@
+# Install: conda env create -f environment.yml
+# Update: conda env update -f environment.yml --prune
+# Delete: conda env remove -n speclibdemo
+
+name: speclibdemo
+channels:
+  - conda-forge
+dependencies:
+  - openpyxl
+  - gdal
+  - pytest

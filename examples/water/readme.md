@@ -83,8 +83,3 @@ and spectral profiles:
 With the spectral viewer of the EnMAP-Box, we can compare the profiles:
 
 ![The imported spectral library in EnMAP-Box](.assets/img_speclib_enmapbox.png)
-
-
-
-### B: Use Python and GDAL
-

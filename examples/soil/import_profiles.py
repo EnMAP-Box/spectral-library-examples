@@ -5,13 +5,71 @@ import csv
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from typing import List
 
 from openpyxl import load_workbook
+from openpyxl.utils import get_column_letter, get_column_interval
+
+# 1. read profile data from XLSX
+path_workbook = Path(__file__).parent / "input/Chabrillat_GFZ_selectionGermany_Spain_Namibia_4EnMAPBOX.xlsx"
+
+workbook = load_workbook(str(path_workbook), read_only=True, data_only=True)
+sheet = workbook["Planilha1"]
+
+# 1.1. read data from the 1st table
+attribute_names = [c.value for c in sheet['A16:H16'][0]]
+wavelengths = [float(c.value) for c in sheet['I17:CEA17'][0]]
+
+profiles = dict()
+for row in range(18, 41):
+    attribute_values = [c.value for c in sheet[f'A{row}:H{row}'][0]]
+    profile_values = [c.value for c in sheet[f'I{row}:CEA{row}'][0]]
+    if profile_values[0] is None:
+        # this is an empty line
+        continue
+    profiles_values = [float(v) for v in profile_values]
+    data = dict()
+    for a, v in zip(attribute_names, attribute_values):
+        data[a] = v
+    data['profile'] = {
+        'x': wavelengths,
+        'y': profile_values,
+        'xUnit': 'nm',
+    }
+    sample_id = data['Sample_ID']
+
+    profiles[sample_id] = data
+
+# 1.2. append data from the 2nd table (Namibia profiles)
+
+for row in range(44,50):
+    s = ""
 
 
-WORKBOOK = Path(__file__).resolve().parent / "input" / (
-    "Chabrillat_GFZ_selectionGermany_Spain_Namibia_4EnMAPBOX.xlsx"
-)
+attributes += [c.value for c in sheet['A16:H16'][0]]
+
+def get_row(r: int, c1:str, c2:str) -> List:
+    return [
+        sheet[f'']
+        for c in get_column_interval(c1, c2)
+    ]
+
+def get_col(c: str, r1: int, r2: int) -> List:
+    return [
+        sheet.cell(row=r1, column=c).value
+    ]
+
+# read the header A16-H16
+
+attribute_names = get_row(16, 'A', 'H')
+
+s = ""
+
+
+workbook.close()
+
+
+
 SAMPLE_BLOCKS = ((18, 23), (25, 33), (35, 40))
 TEXT_FIELDS = ("Location", "Sample_ID", "Notes")
 NUMBER_FIELDS = (
@@ -19,6 +77,7 @@ NUMBER_FIELDS = (
     "Organic_Carbon_pct", "Quartz_pct", "Halite_pct", "Gypsum_pct",
     "Calcite_pct",
 )
+
 PROFILE_STYLE = """<!DOCTYPE qgis PUBLIC 'http://mrcc.com/qgis.dtd' 'SYSTEM'>
 <qgis styleCategories="Fields|Forms">
   <fieldConfiguration>
@@ -37,6 +96,10 @@ def read_workbook(path):
         rows = list(workbook["Planilha1"].values)
     finally:
         workbook.close()
+
+    # Read data from cells A11-A15 (rows 11-15, column 0)
+    # These rows contain location/note information
+    a11_to_a15 = [rows[i][0] if i < len(rows) else None for i in range(10, 15)]
 
     wavelengths = list(range(350, 2501))
     if list(rows[16][8:]) != wavelengths:
