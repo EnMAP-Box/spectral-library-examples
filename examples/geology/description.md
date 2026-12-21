@@ -11,16 +11,23 @@ names, here called *spectra names*.
 
 # How to import the spectral profiles into the EnMAP-Box
 
-The EnMAP-Box adds the `enmapbox:importspectralprofiles` algorithm to the QGIS processing framework. It reads ENVI
-Spectral Libraries and writes the profiles and auxilliary data into a vector file, which can be opened in QGIS /
-EnMAP-Box (similar to the "grassland").
+The EnMAP-Box adds the `enmapbox:importspectralprofiles` algorithm to the QGIS processing framework. It can be sued to
+write the profiles of an ENVI Spectral Library into a vector file that can be opened in QGIS /
+EnMAP-Box. Similar to the "grassland" example, the algorithm can be used
 
-The `enmapbox:importspectralprofiles` algorithm can be used
+* from command line (CLI):
+  `qgis_process --profile enmapbox run enmapbox:importspectralprofiles -- \
+      INPUT=input/EnMAP_Speclib \
+      OUTPUT=output/geology_speclib.geojson`
+* from Python (see [import_profiles.py](import_profiles.py))
+* from QGIS/EnMAP-Box graphical user interface:
 
-* from a command line (CLI): `qgis_process 'enmapbox:importspectralprofiles'`
-  (see import_profiles.sh)
-* from Python (see import_profiles.py)
-* from the QGIS/EnMAP-Box graphical user interface:
-  ENVI Spectral Libraries can be imported into the EnMAP-Box using the *Import Spectral Library* tool. 
+  ![img_import_gui.png](.assets/img_import_gui.png)
+
+The created vector layer can be opened in QGIS / EnMAP-Box.
+
+![The imported profiles with the EnMAP-Box](.assets/img_outputs_enmapbox.png)
+
+   
 
 
