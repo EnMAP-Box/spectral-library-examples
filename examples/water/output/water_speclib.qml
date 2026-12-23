@@ -29,7 +29,7 @@
             <Option name="type" type="QString" value="collection"/>
           </Option>
         </data_defined_properties>
-        <layer class="SimpleLine" enabled="1" id="{2a6b3364-3eed-492b-a595-effd6c6e9213}" locked="0" pass="0">
+        <layer class="SimpleLine" enabled="1" id="{b11fcf3d-17c4-4e1a-9661-a508ff773af8}" locked="0" pass="0">
           <Option type="Map">
             <Option name="align_dash_pattern" type="QString" value="0"/>
             <Option name="capstyle" type="QString" value="square"/>
@@ -41,7 +41,7 @@
             <Option name="dash_pattern_offset_unit" type="QString" value="MM"/>
             <Option name="draw_inside_polygon" type="QString" value="0"/>
             <Option name="joinstyle" type="QString" value="bevel"/>
-            <Option name="line_color" type="QString" value="133,182,111,255,rgb:0.5215687,0.7137255,0.4352941,1"/>
+            <Option name="line_color" type="QString" value="190,178,151,255,rgb:0.7450981,0.6980392,0.5921569,1"/>
             <Option name="line_style" type="QString" value="solid"/>
             <Option name="line_width" type="QString" value="0.6"/>
             <Option name="line_width_unit" type="QString" value="MM"/>
@@ -78,15 +78,15 @@
             <Option name="type" type="QString" value="collection"/>
           </Option>
         </data_defined_properties>
-        <layer class="SimpleFill" enabled="1" id="{55cb1923-4781-4e2c-a44d-0da13187fea2}" locked="0" pass="0">
+        <layer class="SimpleFill" enabled="1" id="{d7cf9018-b3f0-422a-a3c5-1d34f7e0b05a}" locked="0" pass="0">
           <Option type="Map">
             <Option name="border_width_map_unit_scale" type="QString" value="3x:0,0,0,0,0,0"/>
-            <Option name="color" type="QString" value="133,182,111,255,rgb:0.5215687,0.7137255,0.4352941,1"/>
+            <Option name="color" type="QString" value="190,178,151,255,rgb:0.7450981,0.6980392,0.5921569,1"/>
             <Option name="joinstyle" type="QString" value="bevel"/>
             <Option name="offset" type="QString" value="0,0"/>
             <Option name="offset_map_unit_scale" type="QString" value="3x:0,0,0,0,0,0"/>
             <Option name="offset_unit" type="QString" value="MM"/>
-            <Option name="outline_color" type="QString" value="95,130,79,255,rgb:0.372549,0.509804,0.3109178,1"/>
+            <Option name="outline_color" type="QString" value="136,127,108,255,rgb:0.5322042,0.4985885,0.4229648,1"/>
             <Option name="outline_style" type="QString" value="solid"/>
             <Option name="outline_width" type="QString" value="0.2"/>
             <Option name="outline_width_unit" type="QString" value="MM"/>
@@ -111,18 +111,18 @@
             <Option name="type" type="QString" value="collection"/>
           </Option>
         </data_defined_properties>
-        <layer class="SimpleMarker" enabled="1" id="{2129182c-c7ad-4c4e-aab8-f186ef1cd5d2}" locked="0" pass="0">
+        <layer class="SimpleMarker" enabled="1" id="{2f3e1b93-8a24-40e5-bb8b-c7978caa4acc}" locked="0" pass="0">
           <Option type="Map">
             <Option name="angle" type="QString" value="0"/>
             <Option name="cap_style" type="QString" value="square"/>
-            <Option name="color" type="QString" value="133,182,111,255,rgb:0.5215687,0.7137255,0.4352941,1"/>
+            <Option name="color" type="QString" value="190,178,151,255,rgb:0.7450981,0.6980392,0.5921569,1"/>
             <Option name="horizontal_anchor_point" type="QString" value="1"/>
             <Option name="joinstyle" type="QString" value="bevel"/>
             <Option name="name" type="QString" value="diamond"/>
             <Option name="offset" type="QString" value="0,0"/>
             <Option name="offset_map_unit_scale" type="QString" value="3x:0,0,0,0,0,0"/>
             <Option name="offset_unit" type="QString" value="MM"/>
-            <Option name="outline_color" type="QString" value="95,130,79,255,rgb:0.372549,0.509804,0.3109178,1"/>
+            <Option name="outline_color" type="QString" value="136,127,108,255,rgb:0.5322042,0.4985885,0.4229648,1"/>
             <Option name="outline_style" type="QString" value="solid"/>
             <Option name="outline_width" type="QString" value="0.2"/>
             <Option name="outline_width_map_unit_scale" type="QString" value="3x:0,0,0,0,0,0"/>
@@ -154,11 +154,11 @@
             <Option name="type" type="QString" value="collection"/>
           </Option>
         </data_defined_properties>
-        <layer class="SimpleMarker" enabled="1" id="{9c6fc309-a527-4cfc-a5d9-23f8b94b683c}" locked="0" pass="0">
+        <layer class="SimpleMarker" enabled="1" id="{c619a4b5-df40-43bb-851a-e15f6dfac7df}" locked="0" pass="0">
           <Option type="Map">
             <Option name="angle" type="QString" value="0"/>
             <Option name="cap_style" type="QString" value="square"/>
-            <Option name="color" type="QString" value="164,113,88,255,rgb:0.6431373,0.4431373,0.345098,1"/>
+            <Option name="color" type="QString" value="145,82,45,255,rgb:0.5686275,0.3215686,0.1764706,1"/>
             <Option name="horizontal_anchor_point" type="QString" value="1"/>
             <Option name="joinstyle" type="QString" value="bevel"/>
             <Option name="name" type="QString" value="circle"/>
@@ -213,13 +213,6 @@
   </geometryOptions>
   <legend showLabelLegend="0" type="default-vector"/>
   <fieldConfiguration>
-    <field configurationFlags="0" name="fid">
-      <editWidget type="">
-        <config>
-          <Option/>
-        </config>
-      </editWidget>
-    </field>
     <field configurationFlags="0" name="Site_name">
       <editWidget type="">
         <config>
@@ -292,20 +285,18 @@
     </field>
   </fieldConfiguration>
   <aliases>
-    <alias field="fid" index="0" name=""/>
-    <alias field="Site_name" index="1" name=""/>
-    <alias field="DateTime UTC" index="2" name=""/>
-    <alias field="Latitude" index="3" name=""/>
-    <alias field="Longitude" index="4" name=""/>
-    <alias field="Instrument" index="5" name=""/>
-    <alias field="GLORIA_ID" index="6" name=""/>
-    <alias field="Dataset" index="7" name=""/>
-    <alias field="Citation" index="8" name=""/>
-    <alias field="Comments" index="9" name=""/>
-    <alias field="reflectance" index="10" name=""/>
+    <alias field="Site_name" index="0" name=""/>
+    <alias field="DateTime UTC" index="1" name=""/>
+    <alias field="Latitude" index="2" name=""/>
+    <alias field="Longitude" index="3" name=""/>
+    <alias field="Instrument" index="4" name=""/>
+    <alias field="GLORIA_ID" index="5" name=""/>
+    <alias field="Dataset" index="6" name=""/>
+    <alias field="Citation" index="7" name=""/>
+    <alias field="Comments" index="8" name=""/>
+    <alias field="reflectance" index="9" name=""/>
   </aliases>
   <defaults>
-    <default applyOnUpdate="0" expression="" field="fid"/>
     <default applyOnUpdate="0" expression="" field="Site_name"/>
     <default applyOnUpdate="0" expression="" field="DateTime UTC"/>
     <default applyOnUpdate="0" expression="" field="Latitude"/>
@@ -318,7 +309,6 @@
     <default applyOnUpdate="0" expression="" field="reflectance"/>
   </defaults>
   <constraints>
-    <constraint constraints="3" exp_strength="0" field="fid" notnull_strength="1" unique_strength="1"/>
     <constraint constraints="0" exp_strength="0" field="Site_name" notnull_strength="0" unique_strength="0"/>
     <constraint constraints="0" exp_strength="0" field="DateTime UTC" notnull_strength="0" unique_strength="0"/>
     <constraint constraints="0" exp_strength="0" field="Latitude" notnull_strength="0" unique_strength="0"/>
@@ -331,7 +321,6 @@
     <constraint constraints="0" exp_strength="0" field="reflectance" notnull_strength="0" unique_strength="0"/>
   </constraints>
   <constraintExpressions>
-    <constraint desc="" exp="" field="fid"/>
     <constraint desc="" exp="" field="Site_name"/>
     <constraint desc="" exp="" field="DateTime UTC"/>
     <constraint desc="" exp="" field="Latitude"/>

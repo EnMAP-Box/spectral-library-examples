@@ -1,28 +1,27 @@
 # Example *Water*
 
-The data in [`input/spectrallibrary_AWI.xlsx`](input/spectrallibrary_AWI.xlsx) and [`input/all.Rrs`](input/all.Rrs)
-was kindly provided
-by [Dr. Marianna Altenburg Soppa](https://www.awi.de/en/about-us/organisation/staff/single-view/mariana-altenburg-soppa.html)
-from Alfred-Wegener-Institute (AWI). It contains water spectra from different sources, e.g. Lake Constance, the North
-Sea, the Bornean coast, and the Peruvian coast.
+[Dr. Mariana Altenburg Soppa](https://www.awi.de/en/about-us/organisation/staff/single-view/mariana-altenburg-soppa.html)
+from the Alfred Wegener Institute (AWI) provided [spectrallibrary_AWI.xlsx](input/spectrallibrary_AWI.xlsx)
+and [all.Rrs](input/all.Rrs). The measurements are remote sensing reflectance (Rrs) in sr⁻¹.
 
 The spectral profiles in the Excel workbook (*.xlsx) are stored in different ways: In the “Benchmark dataset” sheet, the
 values of a single spectral profile are located in the same column, whereas on the "GLORIA" sheet, they are located in
 the same row. The "read_me" page contains additional information.
 
-## How to import the spectral profiles into the EnMAP-Box
-
-### A: Convert the Excel workbook data into a CSV file with consistent format
+## Import into the EnMAP-Box
 
 The EnMAP-Box can import spectral profiles from CSV files that are formatted similar like CSV file downloads from the
 [Ecological Spectral Information System (EcoSIS)](https://www.ecosis.org/). Such CSV file should have the following
 structure:
 
-* 1st row contains the attribute names
-    * from left to right: columns with normal attribute names
-    * followed by columns with the wavelength, e.g, `350` for values measured at 350 nm
-* each following row describes a single spectral profile, starting with attribute values like *Site_name*,*DateTime
-  UTC*, etc., and finally a reflectance value for each wavelength column.
+* The first row contains the attribute names
+    * starting from left to right: columns with normal attribute names
+    * the attribute columns are followed by the wavelength, e.g, `350` for values measured at 350 nm
+* All following row describes a single spectral profile
+    * starting with attribute values like *Site_name*,*DateTime
+      UTC*, etc.,
+    * reflectance values for each wavelength column. Keep it empty if no such value exists
+* Export table as a comma-separated UTF-8 CSV with a decimal point for numeric values.
 
 For example:
 
@@ -63,11 +62,10 @@ To create such a table:
 Now you can use the `enmapbox:importspectralprofiles` algorithm to import the data into a vector layer:
 
 * from a command line (CLI):
-  ````bash
-  qgis_process --profile enmapbox \
-    enmapbox:importspectralprofiles \
+  ```bash
+  qgis_process --profile enmapbox run enmapbox:importspectralprofiles -- \
     INPUT=input/water_profiles.csv \
-    OUTPUT=output/water_speclib.gpkg
+    OUTPUT=output/water_speclib.geojson
   ```
 
 * from Python: (tbd.):
@@ -76,13 +74,15 @@ Now you can use the `enmapbox:importspectralprofiles` algorithm to import the da
   ````
 
 * from the QGIS/EnMAP-Box graphical user interface:
-
+  Select "EcoSIS" CSV file format as input file type
   ![Screenshot import spectral profiles in QGIS GUI](.assets/img_import_qgis.png)
 
-The imported spectral library can be opened in QGIS to visualize the measurement location
-and spectral profiles:
+The import algorithm creates two files, the vector dataset *water_speclib.geojson* and the *water_speclib.qml* file,
+which tells QGIS how to display the data and that data in the "reflectance" field should be interpreted as spectral
+profiles.
+
 ![The imported spectral library in QGIS](.assets/img_speclib_qgis.png)
 
-With the spectral viewer of the EnMAP-Box, we can compare the profiles:
+With the spectral viewer of the EnMAP-Box, you can compare the profiles:
 
 ![The imported spectral library in EnMAP-Box](.assets/img_speclib_enmapbox.png)
