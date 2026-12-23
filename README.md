@@ -30,27 +30,10 @@ like spatial coordinates, profile names and measured values.
 
 ## Examples
 
-| Example                          | EnMAP-Box preview                                                                                                          |
-|----------------------------------|----------------------------------------------------------------------------------------------------------------------------|
-| [Geology](examples/geology/)     | <img src="examples/geology/.assets/img_outputs_enmapbox.png" alt="Geology spectral profiles in EnMAP-Box" width="300">     |
-| [Grassland](examples/grassland/) | <img src="examples/grassland/.assets/img_outputs_enmapbox.png" alt="Grassland spectral profiles in EnMAP-Box" width="300"> |
-| [Savanna](examples/savanna/)     |                                                                                                                            |
-| [Soil](examples/soil/)           |                                                                                                                            |
-| [Water](examples/water/)         | <img src="examples/water/.assets/img_speclib_enmapbox.png" alt="Water spectral profiles in EnMAP-Box" width="300">         |
-
-## Documentation
-
-The Markdown documentation is in [`docs/`](docs/index.md). To preview it locally, run these commands from the repository
-root in a Python virtual environment:
-
-```sh
-python -m pip install -r requirements-docs.txt
-python -m mkdocs serve
-```
-
-Open the address printed by MkDocs. Run `python -m mkdocs build --strict` to check the documentation and generate the
-static site in `site/`.
-
-To host the documentation on GitLab Pages, import or mirror this repository into a GitLab project with Pages and a CI
-runner enabled. Push the documentation and [GitLab CI configuration](.gitlab-ci.yml) to the GitLab project's default
-branch. After the pipeline succeeds, find the site URL under **Deploy > Pages** in the GitLab project.
+| Example                          | EnMAP-Box preview                                                                                                                      |
+|----------------------------------|----------------------------------------------------------------------------------------------------------------------------------------|
+| [Geology](examples/geology/)     | <img src="examples/geology/.assets/img_outputs_enmapbox.png" alt="Geology spectral profiles in EnMAP-Box" width="300">                 |
+| [Grassland](examples/grassland/) | <img src="examples/grassland/.assets/img_outputs_enmapbox.png" alt="Grassland spectral profiles in EnMAP-Box" width="300">             |
+| [Savanna](examples/savanna/)     | <img src="examples/savanna/.assets/img_outputs_enmapbox.png" alt="Spectral profiles from a Namibian savanna in EnMAP-Box" width="300"> |
+| [Soil](examples/soil/)           | <img src="examples/soil/.assets/img_outputs_enmapbox.png" alt="Soil profiles in EnMAP-Box" width="300">                                |
+| [Water](examples/water/)         | <img src="examples/water/.assets/img_speclib_enmapbox.png" alt="Water spectral profiles in EnMAP-Box" width="300">                     |
