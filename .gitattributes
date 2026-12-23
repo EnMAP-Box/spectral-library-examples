@@ -3,6 +3,7 @@
 *.[jJ][pP][eE][gG] binary
 *.[pP][nN][gG] binary
 *.[tT][iI][fF] binary
+*.tif filter=lfs diff=lfs merge=lfs -text
 *.[tT][iI][fF][fF] binary
 *.[xX][lL][sS][xX] binary
 
