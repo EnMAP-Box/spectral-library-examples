@@ -2,13 +2,11 @@
 
 # Spectral Library Examples
 
-This repository provides a collection of exemplary spectral libraries, that can be
-used to demonstrate features of the EnMAP-Box.
+Aim of this repository is to provide a collection of spectral profiles and to demonstrate,
+how these can be visualized in QGIS and the EnMAP-Box.
 
-The example (within the `examples/` folder) have been collected by different research groups, in different projects,
-using different
-methods, instruments and sampling setups.
-The data is provided "as is" within a `examples/<example name>/input` directory.
+The data in `examples/` has been collected by different research groups, in different projects, using different
+methods, instruments and sampling procedures. It is provided "as is".
 
 | File / Folder    | Description                                                          |
 |------------------|----------------------------------------------------------------------|
@@ -18,15 +16,15 @@ The data is provided "as is" within a `examples/<example name>/input` directory.
 | `.assets`        | Images and other resources used within the `description.md`          |
 
 The `description.md` give a short info on the data and provides a step-to-step guide,
-how to import the data into QGIS and the EnMAP-Box. If possible, this includes
+how to import the data into QGIS and the EnMAP-Box.
 
 * a step-to-step guide using the QGIS / EnMAP-Box GUI
 * a CLI script
 * a Python script
 * (planned) Jupyter notebook
 
-The `output/<name>_speclib.gpkg` is the final product that can contains the profile data and additional information,
-like spatial coordinates, profile names and measured values.
+The final product is *\*.gpkg* or *\*.geojson* file with the profile data and all information related to, e.g. spatial
+coordinates of the measurement locations, profile names and other attributes measures, e.g. soil organic carbon.
 
 ## Examples
 
@@ -37,3 +35,22 @@ like spatial coordinates, profile names and measured values.
 | [Savanna](examples/savanna/)     | <img src="examples/savanna/.assets/img_outputs_enmapbox.png" alt="Spectral profiles from a Namibian savanna in EnMAP-Box" width="300"> |
 | [Soil](examples/soil/)           | <img src="examples/soil/.assets/img_outputs_enmapbox.png" alt="Soil profiles in EnMAP-Box" width="300">                                |
 | [Water](examples/water/)         | <img src="examples/water/.assets/img_speclib_enmapbox.png" alt="Water spectral profiles in EnMAP-Box" width="300">                     |
+
+## How to download this repository
+
+The Grassland and Savanna examples use [Git Large File Storage (Git LFS)](https://git-lfs.com/)
+for their UAV orthophotos. Install [Git](https://git-scm.com/downloads) and Git LFS, then run
+these commands in a terminal to download the repository and all LFS files for the current branch.
+
+```bash
+git lfs install
+git clone https://github.com/EnMAP-Box/spectral-library-examples.git
+cd spectral-library-examples
+git lfs pull
+```
+
+If you already cloned the repository, open a terminal in the repository folder and run
+`git lfs install` followed by `git lfs pull`.
+
+Run `git lfs ls-files` to verify the download. Each file should have a `*` after its ID.
+A `-` means the file is still an LFS pointer.
