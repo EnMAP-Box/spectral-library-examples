@@ -1,18 +1,17 @@
 #!/usr/bin/env bash
-# This example shows how to import SVC measurements into a
-# GPKG and visualize it in QGIS
-
-# define the QGIS user profile where the EnMAP-Box plugin is installed
+# Run from examples/grassland with EnMAP-Box enabled in this QGIS profile.
+set -e
 USER_PROFILE="enmapbox"
 
-qgis_process --profile "$USER_PROFILE" \
-    run 'enmapbox:importspectralprofiles' \
-    "INPUT=input/svc" \
-    "INPUT_TYPE=SVC" \
-    "OUTPUT=output/spectral_library.gpkg"
+mkdir -p output
+qgis_process --profile "$USER_PROFILE" run enmapbox:importspectralprofiles -- \
+  INPUT="$PWD/input/svc" \
+  INPUT_TYPE=SVC \
+  OUTPUT=output/grassland_speclib.geojson
 
-# start QGIS (using the user profile that has the EnMAP-Box plugin installed)
-# and open the profile locations (spectral_library.gpkg) and the UAV image (odm_orthophoto.tif)
-qgis --profile "$USER_PROFILE" \
-  input/uav/odm_orthophoto.tif \
-  output/spectral_library.gpkg
+# Include the optional local orthophoto when available.
+layers=(output/grassland_speclib.geojson)
+if [[ -f input/uav/odm_orthophoto_subset.tif ]]; then
+  layers+=(input/uav/odm_orthophoto_subset.tif)
+fi
+qgis --profile "$USER_PROFILE" "${layers[@]}"

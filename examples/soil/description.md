@@ -1,27 +1,26 @@
 # Example *Soil*
 
-The data in
-[
-`Chabrillat_GFZ_selectionGermany_Spain_Namibia_4EnMAPBOX.xlsx`](input/Chabrillat_GFZ_selectionGermany_Spain_Namibia_4EnMAPBOX.xlsx)
-describes spectral profiles from topsoil, measured for locations in Germany, Spain and Namibia.
+The [soil workbook](input/Chabrillat_GFZ_selectionGermany_Spain_Namibia_4EnMAPBOX.xlsx) contains
+21 topsoil reflectance profiles from Germany, Spain and Namibia. The `Planilha1` worksheet has two tables.
 
-The "Planilha1" worksheet contains data for a total of 21 spectral profiles and is structured as followed:
+| Cells       | Contents                                                                      |
+|-------------|-------------------------------------------------------------------------------|
+| `A16:H16`   | Location, sample ID, latitude, longitude, clay, sand, silt and organic carbon |
+| `A18:H40`   | Sample attributes, with soil fractions in percent                             |
+| `I17:CEA17` | 2,151 wavelengths from 350 to 2500 nm in 1 nm steps                           |
+| `I18:CEA40` | Reflectance values for each sample                                            |
+| `B44:B49`   | Six Namibian sample IDs matching IDs in `B18:B40`                             |
+| `E44:H49`   | Quartz, halite, gypsum and calcite percentages, with headers in `E42:H42`     |
 
-* A18-H40: attributes values for Location, Sample ID, Latitude, Longitude and fractions from clay, sand, silt, and soil
-  organic carbon in %
-* I18-CEA40: reflectance values (some rows are empty)
-* I17-CEA17: wavelength in nm
+![The two tables in the soil workbook](.assets/img_excel_tables.png)
 
-In addition, additional measurements exists from profiles measured in Namibia:
+## Import the workbook into EnMAP-Box
 
-* B44-B49: Sample ID (matches those in B18-A40)
-* E44-H49: Mineral fractions for quartz, halite, gypsum and calcite
+Since the workbook is structured in a highly customized way,
+its data must first be converted into a standardized format that
+can be read by the EnMAP Box.
 
-![Chabrillat_GFZ_selectionGermany_Spain_Namibia_4EnMAPBOX.xlsx](.assets/img_excel_tables.png)
-
-## How to import the spectral profiles into EnMAP-Box
-
-### A. Convert the workbook to CSV
+### A. Manually create a CSV
 
 An easy way to import such data is to create a CSV file structured like the CSV file you can download from the EcoSIS
 database ([https://www.ecosis.org/](https://www.ecosis.org/)).
@@ -37,20 +36,25 @@ An example is give in [soil_profiles.csv](input/soil_profiles.csv). The CSV cons
 
 ![A cleaned CSV file](.assets/img_cleaned_csv.png)
 
-Now we can import the data into a vector file that shows the sample locations and contains the profiles values:
+Now we can import the data into a vector file that shows the sample locations and contains the profiles values. Assuming
+that the EnMAP-Box was installed into the QGIS user profile *enmapbox*, we can use the `enmapbox:importspectralprofiles`
+algorithm as following:
 
 ```bash
+mkdir -p output
 qgis_process --profile enmapbox run enmapbox:importspectralprofiles -- \
   INPUT=input/soil_profiles.csv \
-  OUTPUT=output/soil_speclib.gpkg
+  OUTPUT=output/soil_speclib.geojson
 ```
 
-### B. Read the workbook with Python and write a GeoPackage with GDAL
+Open `output/soil_speclib.geojson` in QGIS or EnMAP-Box to view 21 sample locations and spectra.
 
-Python can be used convert the workbook in a vector layer that shows the spectral profiles in QGIS / EnMAP-Box. The code
-in [
-`import_profiles.py`](import_profiles.py) used the [openpyxl](https://openpyxl.readthedocs.io) package to read the data
-and [GDAL](https://gdal.org) to write it into a GeoPackage. 
+## B: Read the workbook with Python
 
+[import_profiles.py](import_profiles.py) uses [openpyxl](https://openpyxl.readthedocs.io) to read both tables
+and [GDAL](https://gdal.org) to write a separate GeoJSON at `output/soil_speclib_gdal.geojson`.
 
+The created vector layer can be opened in QGIS / EnMAP-Box to show the imported profiles, their attributes and map
+locations.
 
+![The imported profiles with the EnMAP-Box](.assets/img_outputs_enmapbox.png)

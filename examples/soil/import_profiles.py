@@ -7,13 +7,14 @@ import os
 from pathlib import Path
 
 from openpyxl import load_workbook
+from osgeo import gdal, ogr, osr
+
+gdal.UseExceptions()
 
 path_workbook = Path(__file__).parent / "input/Chabrillat_GFZ_selectionGermany_Spain_Namibia_4EnMAPBOX.xlsx"
-path_speclib = Path(__file__).parent / "output/soil_speclib_gdal.gpkg"
+path_speclib = Path(__file__).parent / "output/soil_speclib_gdal.geojson"
 
-# 1. read profile data from XLSX
-
-
+# 1. read profile data from XLSX workbook
 workbook = load_workbook(str(path_workbook), read_only=True, data_only=True)
 sheet = workbook["Planilha1"]
 
@@ -33,6 +34,12 @@ for row in range(18, 41):
     profiles_values = [float(v) for v in profile_values]
     data = dict()
     for a, v in zip(attribute_names, attribute_values):
+        if v in [None, 'NA']:
+            continue
+        if isinstance(v, str):
+            v = v.strip()
+        elif isinstance(v, (int, float)):
+            v = float(v)
         data[a] = v
     data['profile'] = {
         'x': wavelengths,
@@ -56,16 +63,14 @@ for row in range(44, 50):
     profiles[sample_id].update(namibia_data)
 
 attribute_names += additional_attributes
-
 workbook.close()
 
 # 2. write a new spectral library
-from osgeo import gdal, ogr, osr
-
 crs = osr.SpatialReference()
 crs.ImportFromEPSG(4326)
 os.makedirs(path_speclib.parent, exist_ok=True)
-driver = gdal.GetDriverByName("GPKG")
+
+driver = gdal.GetDriverByName("GeoJSON")
 with driver.CreateDataSource(str(path_speclib)) as ds:
     layer = ds.CreateLayer(path_speclib.stem, crs, ogr.wkbPoint)
 

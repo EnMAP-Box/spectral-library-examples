@@ -1,6 +1,6 @@
 # Example *Grassland*
 
-This data has been collected on 30. Jun 2026 on a grassland in Germany.
+These measurements were collected on 30 July 2026 on grassland in Germany.
 
 The input folder contains the following datasets:
 
@@ -52,10 +52,10 @@ The input folder contains the following datasets:
 
    The picture for the *.sig file above is: ![](examples/grassland/input/svc/260730_1019_R001_T002.sig.jpg)
 
-3. An image composite of UAV photos made with a DJI Mini 4. The composite was created with WebODM
-   (`uav/odm_orthophoto.tif`).
+3. ~An image composite of UAV photos made with a DJI Mini 4. The composite was created with WebODM
+   (`uav/odm_orthophoto.tif`)~.
 
-# How to import the spectral profiles into the EnMAP-Box
+## Import into EnMAP-Box
 
 The EnMAP-Box adds the `enmapbox:importspectralprofiles` algorithm to the QGIS processing framework. It reads \*.sig
 files and write profiles and additional data into a vector file, which can be opened in QGIS / EnMAP-Box. It is
@@ -63,49 +63,49 @@ recommended to use a GeoPackage as vector output format.
 
 The `enmapbox:importspectralprofiles` algorithm can be used
 
-* from a command line (CLI): `qgis_process 'enmapbox:importspectralprofiles'`
-  (see import_profiles.sh)
+* from a command line:
 
-* from Python (see import_profiles.py)
-* from the QGIS/EnMAP-Box graphical user interface:
+    ```bash
+    mkdir -p output
+    qgis_process --profile enmapbox run enmapbox:importspectralprofiles -- \
+      INPUT="$PWD/input/svc" \
+      INPUT_TYPE=SVC \
+      OUTPUT=output/grassland_speclib.geojson
+    ```
 
-  ![Screenshot import spectral profiles algorithm in QGIS GUI](.assets/img_processingalg_gui.png)
+* from Python, e.g. using the QGIS Python console:
 
-The output created by the algorithm consists of a `grassland_speclib.gpkg` and an auxiliary `grassland_speclib.qml`
-file.
-The `grassland_speclib.gpkg` contains the data that was read from the *.sig files, which is stored in the following
-fields:
+  see [import_profiles.py](import_profiles.py)
 
-![](.assets/img_spectral_library_fields.png)
+* from the QGIS/EnMAP-Box processing toolbox:
 
-| Id | Name          | Type             | Comment                                |
-|---:|---------------|------------------|----------------------------------------|
-|  0 | `fid`         | Integer (64 bit) |                                        |
-|  1 | `reference`   | Map              | contains white ref. profiles           |
-|  2 | `target`      | Map              | contains target profiles               |
-|  3 | `reflectance` | Map              | contains reflectance profiles          |
-|  4 | `timeR`       | Text (string)    | time of white ref. profile             |
-|  5 | `timeT`       | Text (string)    | time of target profiles                |
-|  6 | `name`        | Text (string)    | name of *.sig file                     |
-|  7 | `path`        | Text (string)    | path of *.sig file                     |
-|  8 | `metadata`    | Map              | *.sig file content except profile data |
-|  9 | `gpsTimeR`    | Text (string)    | gps time of white ref. profiles        |
-| 10 | `gpsTimeT`    | Text (string)    | gps time of target profiles            |
-| 11 | `picture`     | Text (string)    | path to *.sig.jpg file                 |
+  ![Import spectral profiles in QGIS](.assets/img_processingalg_gui.png)
 
-The `grassland_speclib.qml` contains styling information for QGIS / EnMAP-Box.
-It tells QGIS that
+## View the imported profiles
 
-- the fields “reference”, “target”, and “reflectance” contain spectral profiles and should therefore be displayed using
-  a special widget that displays profiles
-- the field "picture" contains a path to an image file and should therefore be displayed using the image attachment
-  widget:
+Open `output/grassland_speclib.geojson` in QGIS or EnMAP-Box. Each of the 340 features
+represents one signature and includes the following properties.
 
-![](.assets/img_editorwidgets_qgis.png)
+| Fields                 | Contents                                         |
+|------------------------|--------------------------------------------------|
+| `reference`, `target`  | White-reference and target radiance profiles     |
+| `reflectance`          | Reflectance profile in percent                   |
+| `timeR`, `timeT`       | Reference and target measurement times           |
+| `gpsTimeR`, `gpsTimeT` | Reference and target GPS times                   |
+| `name`, `path`         | Signature filename and path                      |
+| `metadata`             | Instrument settings and other header information |
+| `picture`              | Path to the matching photograph                  |
 
-Opening the `grassland_speclib.qml` within the EnMAP-Box allows to show the profiles of multiple features / location
-within a Spectral Library Viewer, and their coordinates in a Map View:
+![Spectral library fields in QGIS](.assets/img_output_fields.png)
 
-![](.assets/img_outputs_enmapbox.png)
+Keep `grassland_speclib.qml` beside the GeoJSON. This file configures the spectral profile widgets
+and the image attachment widget that is used to display the files specified in the `picture` field.
 
-The selected profiles (yellow color) are reflectance profiles, where the white reference panel was measured as a target.
+![Editor widgets in QGIS](.assets/img_editorwidgets_qgis.png)
+
+In EnMAP-Box, select points in the map to compare their spectra in the Spectral Library Viewer.
+The yellow reflectance profiles below have been selected in the spectral library plot window.
+The corresponding positions are visible in the Map View and show the locations, where the white reference panel was
+measured as a target.
+
+![Selected grassland profiles in EnMAP-Box](.assets/img_outputs_enmapbox.png)
